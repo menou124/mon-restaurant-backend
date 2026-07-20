@@ -1,0 +1,18 @@
+{
+  "orders": [
+    {
+      "id": 1,
+      "nom": "Jean Test",
+      "email": "jean@test.com",
+      "telephone": "+228 90000000",
+      "plat": "Jollof Rice + Poulet",
+      "quantite": 2,
+      "adresse": "123 Rue de Lagos",
+      "instructions": "Sans piment",
+      "total": 7000,
+      "statut": "en_attente",
+      "date_commande": "2026-07-19T08:01:49.387Z"
+    }
+  ],
+  "messages": []
+}

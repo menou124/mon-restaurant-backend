@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Home Touch</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5; 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #d32f2f; }
+        button { 
+            background: #d32f2f; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover { background: #b71c1c; }
+        pre { 
+            background: #f0f0f0; 
+            padding: 15px; 
+            border-radius: 5px; 
+            overflow: auto;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .status { 
+            padding: 10px; 
+            border-radius: 5px; 
+            margin: 10px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Home Touch API Test</h1>
+        <p>Testez votre API directement depuis cette page</p>
+        
+        <div style="margin: 20px 0;">
+            <button onclick="testHealth()">🔍 Test Santé</button>
+            <button onclick="testCreateOrder()">📝 Créer Commande</button>
+            <button onclick="testGetOrders()">📋 Voir Commandes</button>
+            <button onclick="testContact()">✉️ Envoyer Message</button>
+            <button onclick="testGetMessages()">📨 Voir Messages</button>
+        </div>
+
+        <div id="status" class="status">✅ Serveur en attente de test...</div>
+        
+        <h3>📊 Réponse :</h3>
+        <pre id="response">Cliquez sur un bouton pour tester...</pre>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        const statusDiv = document.getElementById('status');
+        const responseDiv = document.getElementById('response');
+
+        function setStatus(message, type = 'info') {
+            statusDiv.textContent = message;
+            statusDiv.style.background = type === 'success' ? '#d4edda' : 
+                                         type === 'error' ? '#f8d7da' : 
+                                         '#d1ecf1';
+            statusDiv.style.color = type === 'success' ? '#155724' : 
+                                    type === 'error' ? '#721c24' : 
+                                    '#0c5460';
+        }
+
+        async function testHealth() {
+            try {
+                setStatus('🔍 Test de santé en cours...', 'info');
+                const response = await fetch('http://localhost:3000/api/health');
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                setStatus('✅ API fonctionne !', 'success');
+            } catch (error) {
+                responseDiv.textContent = '❌ Erreur: ' + error.message;
+                setStatus('❌ API non accessible ! Assurez-vous que le serveur tourne.', 'error');
+            }
+        }
+
+        async function testCreateOrder() {
+            const order = {
+                nom: "Jean Test",
+                email: "jean@test.com",
+                telephone: "+228 90000000",
+                plat: "Jollof Rice + Poulet",
+                quantite: 2,
+                adresse: "123 Rue de Lagos",
+                instructions: "Sans piment",
+                total: 7000
+            };
+            
+            try {
+                setStatus('📝 Création de la commande...', 'info');
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(order)
+                });
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                setStatus('✅ Commande créée !', 'success');
+            } catch (error) {
+                responseDiv.textContent = '❌ Erreur: ' + error.message;
+                setStatus('❌ Erreur de création', 'error');
+            }
+        }
+
+        async function testGetOrders() {
+            try {
+                setStatus('📋 Récupération des commandes...', 'info');
+                const response = await fetch(`${API_URL}/orders`);
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                setStatus('✅ Commandes récupérées !', 'success');
+            } catch (error) {
+                responseDiv.textContent = '❌ Erreur: ' + error.message;
+                setStatus('❌ Erreur de récupération', 'error');
+            }
+        }
+
+        async function testContact() {
+            const message = {
+                nom: "Marie Test",
+                email: "marie@test.com",
+                sujet: "Question sur le menu",
+                message: "Bonjour, est-ce que vous proposez des plats végétariens ?"
+            };
+            
+            try {
+                setStatus('✉️ Envoi du message...', 'info');
+                const response = await fetch(`${API_URL}/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(message)
+                });
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                setStatus('✅ Message envoyé !', 'success');
+            } catch (error) {
+                responseDiv.textContent = '❌ Erreur: ' + error.message;
+                setStatus('❌ Erreur d\'envoi', 'error');
+            }
+        }
+
+        async function testGetMessages() {
+            try {
+                setStatus('📨 Récupération des messages...', 'info');
+                const response = await fetch(`${API_URL}/contact`);
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                setStatus('✅ Messages récupérés !', 'success');
+            } catch (error) {
+                responseDiv.textContent = '❌ Erreur: ' + error.message;
+                setStatus('❌ Erreur de récupération', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
